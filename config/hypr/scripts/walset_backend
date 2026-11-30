@@ -1,0 +1,31 @@
+#!/bin/bash
+
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $0 <path-to-image>"
+  exit 1
+fi
+
+IMAGE="$1"
+
+notify-send "Changing Theme"
+
+awww img "$IMAGE" -t wipe --transition-fps 60
+
+wal -i "$IMAGE"
+
+wal -r
+
+pkill waybar
+waybar >/dev/null 2>&1 &
+
+#pkill quickshell
+#quickshell >/dev/null 2>&1 &
+
+pkill swaync
+swaync >/dev/null 2>&1 &
+
+if [ -f "$HOME/.config/conky/conky.conf" ]; then
+  python "$HOME/.config/hypr/scripts/conkycolorspython.py"
+fi
+
+notify-send "Theme Changed"

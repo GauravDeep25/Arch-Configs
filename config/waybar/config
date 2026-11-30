@@ -1,0 +1,120 @@
+// -*- mode: jsonc -*-
+{
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "spacing": 10,
+  "margin": 5,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "hyprland/window"
+  ],
+  "modules-right": [
+    "network",
+    "wireplumber",
+    "cpu",
+    "memory",
+    "battery",
+    "clock"
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "sort-by-id": true,
+    "all-outputs": false,
+    "active-only": false,
+    "on-click": "activate"
+  },
+
+  "hyprland/window": {
+    "format": "{title}",
+    "icon": true,
+    "icon-size": 16,
+    "swap-icon-label": false,
+    "max-length": 70,
+    "separate-outputs": true,
+    "tooltip": false,
+    "rewrite": {
+      "^$": "Workspace Overview"
+    }
+  },
+
+  "network": {
+    "format-wifi": "{icon} {signalStrength:>2}%",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰈀",
+    "format-disconnected": "󰖪",
+    "format-icons": [
+      "󰤯",
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "tooltip-format": "{ifname} {ipaddr}/{cidr}",
+    "tooltip-format-wifi": "{essid}\nSignal: {signalStrength}%\n{ipaddr}/{cidr}"
+  },
+
+  "wireplumber": {
+    "format": "󰕾 {volume:>2}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{node_name} {volume}%"
+  },
+
+  "cpu": {
+    "format": "󰍛 {usage:>2}%",
+    "tooltip": false
+  },
+
+  "memory": {
+    "format": "󰘚 {}%",
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity:>2}%",
+    "format-charging": "󰂄 {capacity:>2}%",
+    "format-plugged": "󰂄 {capacity:>2}%",
+    "format-full": "󰁹 100%",
+    "format-alt": "BAT {time}",
+    "format-icons": [
+      "󰂎",
+      "󰁺",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰁹"
+    ],
+    "tooltip-format": "{capacity}% {timeTo}\n{power:0.1f}W"
+  },
+
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "format-alt": "{:%Y-%m-%d %H:%M}",
+    "tooltip-format": "<span weight='bold'>{:%A, %d %B %Y}</span>\n<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "left",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span weight='bold'>{}</span>",
+        "days": "{}",
+        "weeks": "<span color='#6b7280'>W{}</span>",
+        "weekdays": "<span color='#4b5563'>{}</span>",
+        "today": "<span background='#d9c36a' color='#111111'>{}</span>"
+      }
+    }
+  },
+}
